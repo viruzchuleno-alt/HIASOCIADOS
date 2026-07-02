@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hernán e Ignacio Asociados — Asesoría Financiera & Tributaria</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230D0D0D'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23C9A84C'>H</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --black:       #0D0D0D;
+            --dark:        #111111;
+            --dark-2:      #181818;
+            --dark-3:      #222222;
+            --dark-4:      #2A2A2A;
+            --gold:        #C9A84C;
+            --gold-light:  #DDB96A;
+            --gold-pale:   rgba(201,168,76,.1);
+            --gold-border: rgba(201,168,76,.22);
+            --white:       #FFFFFF;
+            --off-white:   #F4EFE6;
+            --gray:        #7A7A7A;
+            --gray-mid:    #555555;
+            --gray-light:  #B8B8B8;
+            --border-dark: rgba(255,255,255,.07);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--black);
+            color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+            z-index: 100; width: calc(100% - 48px); max-width: 1100px;
+            padding: 14px 28px;
+            display: flex; align-items: center; justify-content: space-between;
+            border-radius: 100px;
+            border: 1px solid transparent;
+            transition: background .5s, border-color .5s, box-shadow .5s;
+        }
+        nav.scrolled {
+            background: rgba(13,13,13,.92);
+            backdrop-filter: blur(20px);
+            border-color: var(--gold-border);
+            box-shadow: 0 8px 40px rgba(0,0,0,.5);
+        }
+        .nav-logo { display: flex; flex-direction: column; gap: 2px; }
+        .nav-logo-main {
+            font-family: 'Playfair Display', serif;
+            font-size: 15.5px; font-weight: 700;
+            color: var(--white); letter-spacing: .3px;
+        }
+        .nav-logo-sub {
+            font-size: 8.5px; font-weight: 400;
+            color: var(--gold); letter-spacing: 2.5px; text-transform: uppercase;
+        }
+        .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+        .nav-links a {
+            text-decoration: none; font-size: 12.5px; font-weight: 500;
+            color: var(--gray-light); letter-spacing: .3px; transition: color .2s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-cta-pill {
+            padding: 9px 22px; border-radius: 100px;
+            background: var(--gold); color: var(--black);
+            font-size: 11.5px; font-weight: 600;
+            letter-spacing: .8px; text-transform: uppercase;
+            text-decoration: none; transition: all .28s;
+        }
+        .nav-cta-pill:hover { background: var(--gold-light); transform: translateY(-1px); }
+        .nav-hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            cursor: pointer; padding: 4px;
+        }
+        .nav-hamburger span {
+            display: block; width: 22px; height: 1.5px;
+            background: var(--off-white);
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center;
+            padding: 140px 60px 100px; position: relative; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse 55% 60% at 75% 50%, rgba(201,168,76,.055) 0%, transparent 65%),
+                radial-gradient(ellipse 35% 50% at 5%  80%, rgba(201,168,76,.035) 0%, transparent 60%),
+                var(--dark);
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute; top: 0; right: 0;
+            width: 42%; height: 100%;
+            border-left: 1px solid rgba(201,168,76,.07);
+            background: linear-gradient(160deg, transparent 30%, rgba(201,168,76,.025) 100%);
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute; bottom: 70px; left: 60px; right: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+        }
+
+        .hero-content { position: relative; z-index: 1; max-width: 660px; }
+
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 12px; margin-bottom: 28px;
+        }
+        .eyebrow-line { width: 32px; height: 1px; background: var(--gold); }
+        .eyebrow-mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px; font-weight: 500; color: var(--gold);
+            letter-spacing: 2.5px; text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 4.8vw, 66px); font-weight: 700;
+            color: var(--white); margin-bottom: 22px; letter-spacing: -.5px;
+        }
+        .hero h1 em { color: var(--gold); font-style: italic; }
+
+        .hero-sub {
+            font-size: 15.5px; font-weight: 300; color: var(--gray-light);
+            max-width: 500px; margin-bottom: 48px; line-height: 1.85;
+        }
+
+        .hero-actions { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+
+        .btn-primary {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 15px 32px; border-radius: 100px;
+            background: var(--gold); color: var(--black);
+            font-size: 12.5px; font-weight: 600;
+            letter-spacing: .8px; text-transform: uppercase;
+            text-decoration: none; transition: all .28s;
+            box-shadow: 0 4px 20px rgba(201,168,76,.25);
+        }
+        .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,.35); }
+
+        .btn-ghost {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 15px 0; color: var(--gray-light);
+            font-size: 13px; font-weight: 400;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(244,239,230,.25);
+            transition: all .25s;
+        }
+        .btn-ghost:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+        /* ─── STRIP ─── */
+        .strip {
+            display: grid; grid-template-columns: repeat(3,1fr);
+            border-top: 1px solid var(--gold-border);
+            border-bottom: 1px solid var(--gold-border);
+            background: var(--dark-2);
+        }
+        .strip-item {
+            display: flex; align-items: center; gap: 18px;
+            padding: 28px 44px;
+            border-right: 1px solid var(--border-dark);
+        }
+        .strip-item:last-child { border-right: none; }
+        .strip-icon { width: 36px; height: 36px; flex-shrink: 0; color: var(--gold); }
+        .strip-label { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--white); }
+        .strip-desc { font-size: 12px; color: var(--gray); margin-top: 3px; line-height: 1.5; }
+
+        /* ─── SECTION BASE ─── */
+        .section { padding: 100px 60px; }
+
+        .section-header { margin-bottom: 64px; }
+        .section-title {
+            font-size: clamp(30px, 3.2vw, 46px); font-weight: 700;
+            color: var(--white); max-width: 540px; margin-top: 14px;
+        }
+        .section-title em { color: var(--gold); font-style: italic; }
+        .section-sub {
+            font-size: 14.5px; color: var(--gray);
+            max-width: 500px; margin-top: 14px; line-height: 1.75;
+        }
+
+        /* ─── SERVICES ─── */
+        #servicios { background: var(--dark); }
+
+        .services-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .service-card {
+            background: var(--dark-2);
+            border: 1px solid var(--border-dark);
+            border-radius: 20px;
+            padding: 48px 44px;
+            position: relative; overflow: hidden;
+            transition: border-color .45s cubic-bezier(.25,.46,.45,.94),
+                        box-shadow .45s cubic-bezier(.25,.46,.45,.94),
+                        transform .4s cubic-bezier(.25,.46,.45,.94);
+            /* stagger animation initial state */
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .service-card.vis {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .service-card:hover {
+            border-color: var(--gold-border);
+            box-shadow: 0 20px 60px rgba(201,168,76,.1), 0 4px 20px rgba(0,0,0,.3);
+            transform: translateY(-3px);
+        }
+
+        .svc-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10.5px; color: var(--gold); letter-spacing: 2px;
+            opacity: .5; margin-bottom: 20px;
+        }
+        .svc-icon { width: 46px; height: 46px; color: var(--gold); margin-bottom: 20px; }
+        .svc-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px; font-weight: 600; color: var(--white); margin-bottom: 10px;
+        }
+        .svc-desc { font-size: 13.5px; color: var(--gray); line-height: 1.7; margin-bottom: 24px; }
+        .svc-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .svc-list li {
+            display: flex; align-items: flex-start; gap: 10px;
+            font-size: 13px; color: var(--gray-light);
+        }
+        .svc-list li::before {
+            content: ''; width: 4px; height: 4px; border-radius: 50%;
+            background: var(--gold); flex-shrink: 0; margin-top: 7px;
+        }
+
+        /* ─── WHY US ─── */
+        #nosotros { background: var(--dark-2); }
+
+        .why-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: center;
+        }
+        .why-body {
+            font-size: 14.5px; color: var(--gray-light);
+            line-height: 1.85; margin-top: 18px;
+        }
+        .features { display: flex; flex-direction: column; gap: 28px; margin-top: 44px; }
+        .feature { display: flex; gap: 18px; }
+        .feature-icon {
+            width: 42px; height: 42px; flex-shrink: 0;
+            border: 1px solid var(--gold-border);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--gold);
+            transition: background .3s, border-color .3s;
+        }
+        .feature:hover .feature-icon {
+            background: var(--gold-pale);
+        }
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 15.5px; color: var(--white); margin-bottom: 5px;
+        }
+        .feature-desc { font-size: 13px; color: var(--gray); line-height: 1.6; }
+
+        /* ─── STAT CARDS ─── */
+        .stat-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .stat-card {
+            background: var(--dark-3);
+            border: 1px solid var(--border-dark);
+            border-radius: 20px;
+            padding: 44px 28px; text-align: center;
+            transition: border-color .4s, transform .4s;
+            opacity: 0; transform: translateY(30px);
+        }
+        .stat-card.vis {
+            opacity: 1; transform: translateY(0);
+        }
+        .stat-card:hover {
+            border-color: var(--gold-border);
+            transform: translateY(-4px);
+        }
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px; font-weight: 700; color: var(--gold); line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+        .stat-num sup { font-size: 22px; }
+        .stat-label {
+            font-size: 10.5px; color: var(--gray);
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 1.8px; text-transform: uppercase;
+            margin-top: 10px; line-height: 1.5;
+        }
+        .stat-word {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px; font-weight: 700; color: var(--off-white); line-height: 1;
+        }
+
+        /* ─── CTA ─── */
+        #contacto {
+            padding: 100px 60px; background: var(--dark);
+            position: relative; overflow: hidden; text-align: center;
+        }
+        #contacto::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(201,168,76,.065) 0%, transparent 70%);
+        }
+        #contacto::after {
+            content: '';
+            position: absolute; top: 0; left: 60px; right: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+        }
+        .cta-inner { position: relative; z-index: 1; }
+        .cta-eyebrow {
+            display: inline-flex; align-items: center;
+            justify-content: center; gap: 14px; margin-bottom: 20px;
+        }
+        .cta-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(34px, 3.8vw, 54px); font-weight: 700;
+            color: var(--white); max-width: 620px;
+            margin: 0 auto 18px;
+        }
+        .cta-title em { color: var(--gold); font-style: italic; }
+        .cta-sub {
+            font-size: 14.5px; color: var(--gray);
+            max-width: 420px; margin: 0 auto 44px; line-height: 1.75;
+        }
+        .cta-contacts {
+            display: flex; align-items: center; justify-content: center;
+            gap: 44px; flex-wrap: wrap;
+            margin-top: 44px; padding-top: 44px;
+            border-top: 1px solid var(--border-dark);
+        }
+        .cta-contact-item { display: flex; align-items: center; gap: 11px; }
+        .cta-icon { width: 17px; height: 17px; color: var(--gold); flex-shrink: 0; }
+        .cta-link {
+            font-size: 13.5px; color: var(--gray-light);
+            text-decoration: none; transition: color .2s;
+        }
+        .cta-link:hover { color: var(--gold); }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--black);
+            border-top: 1px solid var(--border-dark);
+            padding: 44px 60px;
+            display: flex; align-items: center;
+            justify-content: space-between; flex-wrap: wrap; gap: 20px;
+        }
+        .footer-copy { font-size: 12px; color: var(--gray-mid); }
+        .footer-links { display: flex; gap: 22px; }
+        .footer-links a {
+            font-size: 12px; color: var(--gray-mid);
+            text-decoration: none; transition: color .2s;
+        }
+        .footer-links a:hover { color: var(--gold); }
+
+        /* ─── WA FLOAT ─── */
+        .wa-float {
+            position: fixed; bottom: 30px; right: 30px; z-index: 999;
+            width: 56px; height: 56px; border-radius: 50%;
+            background: #25D366;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 22px rgba(37,211,102,.38);
+            text-decoration: none; transition: transform .28s, box-shadow .28s;
+        }
+        .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37,211,102,.55); }
+        .wa-float svg { width: 26px; height: 26px; fill: #fff; }
+
+        /* ─── GENERIC FADE-IN (non-stagger) ─── */
+        .fi {
+            opacity: 0; transform: translateY(24px);
+            transition: opacity .9s cubic-bezier(.25,.46,.45,.94),
+                        transform .9s cubic-bezier(.25,.46,.45,.94);
+        }
+        .fi.vis { opacity: 1; transform: translateY(0); }
+        .fi.d1 { transition-delay: .12s; }
+        .fi.d2 { transition-delay: .24s; }
+        .fi.d3 { transition-delay: .36s; }
+
+        /* service cards transition duration */
+        .service-card { transition-duration: .75s; transition-timing-function: cubic-bezier(.25,.46,.45,.94); transition-property: opacity, transform, border-color, box-shadow; }
+        .service-card.vis:hover { transform: translateY(-3px); }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            nav { width: calc(100% - 32px); }
+            .hero { padding: 130px 32px 80px; }
+            .strip-item { padding: 24px 28px; }
+            .section { padding: 80px 32px; }
+            #nosotros { padding: 80px 32px; }
+            #contacto { padding: 80px 32px; }
+            footer { padding: 36px 32px; }
+        }
+
+        @media (max-width: 768px) {
+            nav { width: calc(100% - 24px); padding: 12px 18px; }
+            .nav-links, .nav-cta-pill { display: none; }
+            .nav-hamburger { display: flex; }
+
+            .hero { padding: 110px 24px 60px; }
+
+            .strip { grid-template-columns: 1fr; }
+            .strip-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border-dark);
+                padding: 20px 24px;
+            }
+            .strip-item:last-child { border-bottom: none; }
+
+            .section { padding: 64px 24px; }
+            .services-grid { grid-template-columns: 1fr; gap: 14px; }
+            .service-card { padding: 36px 26px; }
+
+            #nosotros { padding: 64px 24px; }
+            .why-grid { grid-template-columns: 1fr; gap: 48px; }
+            .stat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+            .stat-card { padding: 36px 20px; }
+            .stat-num { font-size: 42px; }
+
+            #contacto { padding: 64px 24px; }
+            #contacto::after { left: 24px; right: 24px; }
+            .cta-contacts { gap: 22px; flex-direction: column; align-items: center; }
+
+            footer { padding: 30px 24px; flex-direction: column; text-align: center; }
+            .footer-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+    <div class="nav-logo">
+        <span class="nav-logo-main">Hernán e Ignacio Asociados</span>
+        <span class="nav-logo-sub">Asesoría Financiera &amp; Tributaria</span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="https://wa.me/56988893871?text=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20asesor%C3%ADa." target="_blank" rel="noopener" class="nav-cta-pill">Agenda una llamada</a>
+    <div class="nav-hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <div class="eyebrow fi">
+            <div class="eyebrow-line"></div>
+            <span class="eyebrow-mono">╱ Santiago, Chile — Asesores Especializados</span>
+        </div>
+        <h1 class="fi d1">Claridad financiera<br>para su <em>empresa</em></h1>
+        <p class="hero-sub fi d2">
+            Asesoría tributaria, financiera y de control de gestión para medianas y pequeñas empresas. Más de 35 años de experiencia en el mercado chileno respaldan cada decisión.
+        </p>
+        <div class="hero-actions fi d3">
+            <a href="https://wa.me/56988893871?text=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20asesor%C3%ADa." target="_blank" rel="noopener" class="btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Solicitar Asesoría
+            </a>
+            <a href="#servicios" class="btn-ghost">Ver servicios &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+    <div class="strip-item fi">
+        <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+        </svg>
+        <div>
+            <div class="strip-label">Expertise Técnico</div>
+            <div class="strip-desc">Conocimiento profundo del marco tributario y financiero chileno</div>
+        </div>
+    </div>
+    <div class="strip-item fi d1">
+        <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
+        </svg>
+        <div>
+            <div class="strip-label">Enfoque Preventivo</div>
+            <div class="strip-desc">Anticipamos riesgos antes de que se conviertan en problemas</div>
+        </div>
+    </div>
+    <div class="strip-item fi d2">
+        <svg class="strip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+        </svg>
+        <div>
+            <div class="strip-label">Valor Estratégico</div>
+            <div class="strip-desc">Soluciones con impacto directo en los resultados de su empresa</div>
+        </div>
+    </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="servicios">
+    <div class="section-header fi">
+        <div class="eyebrow">
+            <div class="eyebrow-line"></div>
+            <span class="eyebrow-mono">╱ Nuestros Servicios</span>
+        </div>
+        <h2 class="section-title">Soluciones <em>integrales</em> para su empresa</h2>
+        <p class="section-sub">Cubrimos todas las dimensiones financieras y tributarias para que su empresa opere con seguridad y crezca con solidez.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+
+        <div class="service-card">
+            <div class="svc-num">╱ 01</div>
+            <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <path d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+            </svg>
+            <h3 class="svc-title">Cumplimiento Tributario</h3>
+            <p class="svc-desc">Asesoría integral en materias tributarias con foco en prevención, cumplimiento normativo y representación ante el SII.</p>
+            <ul class="svc-list">
+                <li>Ley de Cumplimiento Tributario</li>
+                <li>Defensa Tributaria y Financiera</li>
+                <li>Gap Analysis</li>
+                <li>Planificación Estratégica Tributaria</li>
+                <li>Defensa ante el SII</li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <div class="svc-num">╱ 02</div>
+            <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <path d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/>
+            </svg>
+            <h3 class="svc-title">Revisiones Financieras</h3>
+            <p class="svc-desc">Diagnóstico profundo de la situación financiera con foco en calidad de información y cumplimiento de normas contables.</p>
+            <ul class="svc-list">
+                <li>Auditoría IFRS / NIIF</li>
+                <li>Depuración de Cuentas</li>
+                <li>Conciliaciones</li>
+                <li>Due Diligence Financiero</li>
+                <li>Radicación de Planes Financieros</li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <div class="svc-num">╱ 03</div>
+            <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <path d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/>
+            </svg>
+            <h3 class="svc-title">Análisis para Operaciones Financieras</h3>
+            <p class="svc-desc">Modelamiento financiero avanzado para respaldar decisiones estratégicas y operaciones de envergadura ante instituciones bancarias.</p>
+            <ul class="svc-list">
+                <li>Modelamiento EBITDA Ajustado</li>
+                <li>Flujo de Caja Libre</li>
+                <li>Carpetas Bancarias</li>
+                <li>Monitoreo de Covenants</li>
+                <li>Modelamiento Tributario</li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <div class="svc-num">╱ 04</div>
+            <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <path d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.148 2.148A12.061 12.061 0 0116.5 7.605"/>
+            </svg>
+            <h3 class="svc-title">Control de Gestión (FP&amp;A)</h3>
+            <p class="svc-desc">Sistemas de control y planificación financiera que otorgan visibilidad total sobre el desempeño y la rentabilidad del negocio.</p>
+            <ul class="svc-list">
+                <li>Cuadros de Mando KPI</li>
+                <li>Presupuestación</li>
+                <li>Análisis de Desviaciones</li>
+                <li>Rentabilidad por Línea de Negocio</li>
+                <li>Control de Gestión Integral</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY US -->
+<section class="section" id="nosotros">
+    <div class="why-grid">
+        <div>
+            <div class="eyebrow fi">
+                <div class="eyebrow-line"></div>
+                <span class="eyebrow-mono">╱ Por Qué Elegirnos</span>
+            </div>
+            <h2 class="section-title fi">Experiencia que<br><em>marca la diferencia</em></h2>
+            <p class="why-body fi">
+                Somos asesores financieros y tributarios con más de 35 años de trayectoria en el mercado chileno. Nuestra fortaleza no reside solo en el conocimiento técnico, sino en entender el negocio de cada cliente y anticipar los desafíos antes de que ocurran.
+            </p>
+            <div class="features">
+                <div class="feature fi">
+                    <div class="feature-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="feature-title">Criterio senior en cada decisión</div>
+                        <div class="feature-desc">Cada asesoría es entregada por profesionales con décadas de experiencia real. Sin analistas junior ni intermediarios.</div>
+                    </div>
+                </div>
+                <div class="feature fi d1">
+                    <div class="feature-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="feature-title">Acceso directo a los socios</div>
+                        <div class="feature-desc">Su situación la atienden quienes tienen la experiencia. Sin burocracia, sin demoras, sin filtros innecesarios.</div>
+                    </div>
+                </div>
+                <div class="feature fi d2">
+                    <div class="feature-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="feature-title">Foco exclusivo en PyMEs chilenas</div>
+                        <div class="feature-desc">Entendemos la realidad de las medianas y pequeñas empresas: sus desafíos de liquidez, cumplimiento y crecimiento sostenido.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="stat-grid" id="statGrid">
+            <div class="stat-card">
+                <div class="stat-num"><span data-count data-end="35" data-suffix="+">0</span></div>
+                <div class="stat-label">Años de<br>Experiencia</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num"><span data-count data-end="4">0</span></div>
+                <div class="stat-label">Áreas de<br>Especialización</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-word">PyMEs</div>
+                <div class="stat-label">Foco exclusivo<br>en su segmento</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-word">SII</div>
+                <div class="stat-label">Defensa y<br>Representación</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section id="contacto">
+    <div class="cta-inner">
+        <div class="cta-eyebrow fi">
+            <div class="eyebrow-line"></div>
+            <span class="eyebrow-mono">╱ Trabajemos Juntos</span>
+            <div class="eyebrow-line"></div>
+        </div>
+        <h2 class="cta-title fi">¿Listo para tomar <em>el control</em><br>de sus finanzas?</h2>
+        <p class="cta-sub fi">Una primera conversación sin costo ni compromiso. Cuéntenos su situación y le diremos cómo podemos ayudarle.</p>
+        <div class="fi">
+            <a href="https://wa.me/56988893871?text=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20asesor%C3%ADa%20financiera." target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex; font-size:13px; padding:17px 40px;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Solicitar Asesoría por WhatsApp
+            </a>
+        </div>
+        <div class="cta-contacts fi">
+            <div class="cta-contact-item">
+                <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                </svg>
+                <a href="tel:+56988893871" class="cta-link">+56 9 8889 3871</a>
+            </div>
+            <div class="cta-contact-item">
+                <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+                </svg>
+                <a href="mailto:ignacio.hiriart@gmail.com" class="cta-link">ignacio.hiriart@gmail.com</a>
+            </div>
+            <div class="cta-contact-item">
+                <svg class="cta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                </svg>
+                <span class="cta-link">Santiago, Chile</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="nav-logo">
+        <span class="nav-logo-main">Hernán e Ignacio Asociados</span>
+        <span class="nav-logo-sub">Asesoría Financiera &amp; Tributaria</span>
+    </div>
+    <span class="footer-copy">&copy; 2025 Hernán e Ignacio Asociados. Santiago, Chile.</span>
+    <div class="footer-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/56988893871?text=Hola%2C%20me%20gustar%C3%ADa%20consultar%20sobre%20sus%20servicios." target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+</a>
+
+<script>
+    /* ── Nav pill scroll ── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ── Generic fade-in observer ── */
+    const fadeObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fi').forEach(el => fadeObs.observe(el));
+
+    /* ── Service cards — staggered entrance (chatdentista pattern) ── */
+    const cardObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const cards = entry.target.querySelectorAll('.service-card');
+                cards.forEach((card, i) => {
+                    setTimeout(() => card.classList.add('vis'), i * 150);
+                });
+                cardObs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+    const servicesGrid = document.getElementById('servicesGrid');
+    if (servicesGrid) cardObs.observe(servicesGrid);
+
+    /* ── Stat cards — staggered entrance ── */
+    const statCardObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const cards = entry.target.querySelectorAll('.stat-card');
+                cards.forEach((card, i) => {
+                    setTimeout(() => card.classList.add('vis'), i * 120);
+                });
+                statCardObs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    const statGrid = document.getElementById('statGrid');
+    if (statGrid) statCardObs.observe(statGrid);
+
+    /* ── Counter animation — cubic ease-out (chatdentista exact pattern) ── */
+    function runCounter(el) {
+        const end      = parseInt(el.dataset.end, 10);
+        const suffix   = el.dataset.suffix || '';
+        const duration = 2200;
+        const startTs  = performance.now();
+
+        function tick(now) {
+            const elapsed = Math.min(1, (now - startTs) / duration);
+            const eased   = 1 - Math.pow(1 - elapsed, 3); // cubic ease-out
+            el.textContent = Math.round(end * eased) + suffix;
+            if (elapsed < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    }
+
+    const counterObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting && !entry.target.dataset.counted) {
+                entry.target.dataset.counted = '1';
+                runCounter(entry.target);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('[data-count]').forEach(el => counterObs.observe(el));
+</script>
+</body>
+</html>
